@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halo Teman Baik - Minimalis</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Mengatur font Inter sebagai font utama */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Mencegah scroll saat efek hujan aktif */
+        }
+
+        /* 1. Latar Belakang Dasar (Efek Hujan) */
+        #rain-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            /* Gradient gelap dari biru tua ke hitam untuk suasana mendung/hujan */
+            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.8) 0%, rgba(7, 12, 24, 1) 100%);
+            /* Tambahkan sedikit tekstur untuk kesan modern */
+            filter: brightness(1.1);
+        }
+
+        /* 2. Menciptakan Tetesan Hujan */
+        #rain-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Membuat garis-garis transparan yang diulang untuk mensimulasikan hujan */
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 1px,
+                rgba(147, 197, 253, 0.1) 1.5px, /* Warna light-sky-blue transparan */
+                rgba(147, 197, 253, 0.1) 3px
+            );
+            background-size: 100% 500%; /* Membuat tetesan panjang dan memberi ruang untuk animasi */
+            animation: rainFall 0.7s linear infinite; /* Kecepatan jatuh hujan */
+            opacity: 0.6; /* Kepadatan tetesan */
+        }
+
+        /* Animasi Jatuh Hujan */
+        @keyframes rainFall {
+            to {
+                background-position: 0 100%; /* Menggerakkan background image ke bawah */
+            }
+        }
+        
+        /* 3. Gaya Teks Utama */
+        .main-text-shadow {
+            /* Shadow yang halus untuk membuat teks menonjol dari latar belakang gelap */
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), 0 0 20px rgba(100, 100, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center">
+
+    <!-- Kontainer Latar Belakang Hujan -->
+    <div id="rain-background"></div>
+
+    <!-- Konten Utama (di atas efek hujan, z-index 10) -->
+    <main class="relative z-10 p-4 max-w-5xl mx-auto text-center">
+
+        <!-- Teks Utama yang sangat besar dan tebal -->
+        <h1 class="text-5xl sm:text-7xl lg:text-9xl font-black tracking-tight text-sky-300 main-text-shadow leading-snug">
+            HALO TEMAN KU YANG BAIK DAN RAJIN MENABUNG
+        </h1>
+        
+    </main>
+
+</body>
+</html>
